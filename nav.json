@@ -1,0 +1,9 @@
+{
+  "menu": [
+    { "label": "Algebra Seminar", "href": "https://www.maths.usyd.edu.au/u/AlgebraSeminar/", "show": false },
+    { "label": "Publications",    "href": "#Publications", "show": true },
+    { "label": "KLR Atlas",       "href": "https://pages.github.sydney.edu.au/KLR/Atlas", "show": false },
+    { "label": "Code",            "href": "#Code", "show": true },
+    { "label": "Links",           "href": "#Links", "show": true }
+  ]
+}

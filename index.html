@@ -32,12 +32,8 @@
 
   <body>
     <nav id="navigation" aria-label="Primary navigation">
-      <ul>
-        <li><a href="https://www.maths.usyd.edu.au/u/AlgebraSeminar/">Algebra Seminar</a></li>
+      <ul id="nav-menu">
         <li><a href="#Publications">Publications</a></li>
-        <li>
-          <a href="https://pages.github.sydney.edu.au/KLR/Atlas">KLR Atlas</a>
-        </li>
         <li><a href="#Code">Code</a></li>
         <li><a href="#Links">Links</a></li>
       </ul>
@@ -48,7 +44,7 @@
       <p>
         I am
         a Professor of Pure Mathematics
-        in the <a href="https://www.maths.usyd.edu.au/">School of Mathematics and Statistics</a> at the
+        in the <a href="https://www.sydney.edu.au/science/schools/school-of-mathematics-and-statistics.html">School of Mathematics and Statistics</a> at the
         <a href="https://www.sydney.edu.au/">University of Sydney</a>.
       </p>
 
@@ -131,7 +127,7 @@
         </ul>
         <p>
           I am a member of the
-          <a href="https://www.maths.usyd.edu.au/res/Algebra.html">Algebra research group</a>, the creator
+          <a href="https://www.sydney.edu.au/science/schools/school-of-mathematics-and-statistics/research.html#algebra">Algebra research group</a>, the creator
           and maintainer of the
           <a href="https://pages.github.sydney.edu.au/KLR/Atlas">KLR Atlas</a>,
           and an editor for
@@ -2964,6 +2960,26 @@
         filter();
         form.hidden = false;
       })();
+    </script>
+    <script>
+      // Build the top navigation menu from nav.json (set "show": false to hide an item).
+      fetch("nav.json", { cache: "no-cache" })
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((cfg) => {
+          const ul = document.getElementById("nav-menu");
+          const items = (cfg.menu || []).filter((m) => m.show !== false);
+          ul.replaceChildren(
+            ...items.map((m) => {
+              const li = document.createElement("li");
+              const a = document.createElement("a");
+              a.href = m.href;
+              a.textContent = m.label;
+              li.append(a);
+              return li;
+            }),
+          );
+        })
+        .catch(() => {}); // keep the fallback menu
     </script>
   </body>
 </html>
